@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Team · Sell Websites</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Font: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ----- BUTTONS & LINKS ----- */
+    .btn-primary {
+      display: inline-block;
+      background: #1e3a5f;
+      color: white;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 18px rgba(30, 58, 95, 0.15);
+    }
+
+    .btn-primary i {
+      margin-right: 10px;
+    }
+
+    .btn-primary:hover {
+      background: #0f2a44;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+      text-decoration: none;
+    }
+
+    .btn-whatsapp i {
+      font-size: 1.4rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5c;
+    }
+
+    .btn-buy {
+      background: #1e3a5f;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-buy i {
+      font-size: 0.75rem;
+    }
+
+    .btn-buy:hover {
+      background: #0f2a44;
+    }
+
+    /* ----- HEADER / NAV ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid #eef2f6;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #111827;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1f2937;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #1e3a5f;
+    }
+
+    .nav-cta {
+      background: #1e3a5f;
+      color: white !important;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: #0f2a44 !important;
+      color: white !important;
+    }
+
+    /* ----- SLIDER SECTION (MOVED TO TOP) ----- */
+    .slider-section {
+      padding: 40px 0 60px;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .slider-slide {
+      min-width: 100%;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slider-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.9);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: #1e3a5f;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: all 0.25s;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-btn:hover {
+      background: white;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .slider-btn.prev {
+      left: 16px;
+    }
+
+    .slider-btn.next {
+      right: 16px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .slider-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .slider-dots span.active {
+      background: white;
+      border-color: white;
+      transform: scale(1.2);
+    }
+
+    .slider-dots span:hover {
+      background: rgba(255,255,255,0.8);
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 40px 0 60px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: #1e3a5f;
+      position: relative;
+    }
+
+    .hero-content h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: #d4e0f0;
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4b5563;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 40px;
+    }
+
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stats .number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .hero-stats .label {
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .hero-visual {
+      background: #f0f4fb;
+      border-radius: 40px;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .hero-visual .feature-badge {
+      background: white;
+      border-radius: 100px;
+      padding: 16px 28px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      font-size: 1rem;
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+
+    .hero-visual .feature-badge i {
+      color: #1e3a5f;
+      font-size: 1.5rem;
+    }
+
+    .hero-visual .highlight-card {
+      background: #1e3a5f;
+      color: white;
+      border-radius: 28px;
+      padding: 24px 28px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .highlight-card .price-tag {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .highlight-card small {
+      font-weight: 400;
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    /* ----- SECTION TITLES ----- */
+    .section-label {
+      color: #1e3a5f;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: #4b5563;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* ----- WEBSITE GRID (CARDS) ----- */
+    .website-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 32px;
+      padding: 16px 0 60px;
+    }
+
+    .website-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 26px 28px;
+      border: 1px solid #edf2f7;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+    }
+
+    .website-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 40px -12px rgba(30, 58, 95, 0.08);
+      border-color: #d4e0f0;
+    }
+
+    .card-icon {
+      background: #eef4fa;
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #1e3a5f;
+      margin-bottom: 24px;
+    }
+
+    .website-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .website-card p {
+      color: #4b5563;
+      margin-bottom: 24px;
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eef2f6;
+      padding-top: 20px;
+      margin-top: 4px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .price small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    /* ----- CTA SECTION (SELL) ----- */
+    .cta-block {
+      background: linear-gradient(145deg, #f0f4fb, #e4ecf5);
+      border-radius: 48px;
+      padding: 56px 48px;
+      margin: 32px 0 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cta-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .cta-block p {
+      color: #374151;
+      margin-top: 8px;
+      max-width: 440px;
+    }
+
+    .cta-block .btn-primary {
+      background: #1e3a5f;
+      box-shadow: 0 8px 20px rgba(30, 58, 95, 0.2);
+    }
+
+    .cta-block .btn-primary:hover {
+      background: #0f2a44;
+    }
+
+    /* ----- WHATSAPP FLOATING BUTTON (API) ----- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      background: #25D366;
+      color: white;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+    }
+
+    /* ----- FOOTER (REDESIGNED) ----- */
+    .footer {
+      background: #0b1a33;
+      color: #cbd5e1;
+      padding: 48px 0 32px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 4px 0;
+      transition: color 0.2s;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-col .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .footer-col .contact-item i {
+      color: #1e3a5f;
+      width: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col .contact-item a {
+      display: inline;
+      padding: 0;
+      color: #94a3b8;
+    }
+
+    .footer-col .contact-item a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom span {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .footer-social a {
+      color: #94a3b8;
+      margin-left: 18px;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      color: white;
+    }
+
+    /* ----- PAGE SECTIONS (HIDE/SHOW) ----- */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* ----- SHOWCASE (GALLERY VIEW) ----- */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 16px 0 60px;
+    }
+
+    .showcase-item {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #edf2f7;
+      transition: all 0.25s ease;
+      background: #fafcff;
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.06);
+    }
+
+    .showcase-item .showcase-img {
+      height: 200px;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #1e3a5f;
+    }
+
+    .showcase-item .showcase-body {
+      padding: 24px 26px 26px;
+    }
+
+    .showcase-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .showcase-item p {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    /* ----- PRICING PAGE ----- */
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      padding: 16px 0 60px;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 32px;
+      padding: 40px 28px 32px;
+      border: 1px solid #edf2f7;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.06);
+      border-color: #d4e0f0;
+    }
+
+    .pricing-card .plan-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .pricing-card .plan-price {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin: 16px 0 8px;
+    }
+
+    .pricing-card .plan-price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 24px 0 32px;
+      text-align: left;
+      padding: 0 12px;
+    }
+
+    .pricing-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-card ul li i {
+      color: #1e3a5f;
+      width: 20px;
+    }
+
+    .pricing-card .btn-primary {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ----- SELL YOUR SITE PAGE ----- */
+    .sell-form {
+      max-width: 720px;
+      margin: 0 auto 60px;
+      background: #f8fafc;
+      padding: 48px;
+      border-radius: 40px;
+      border: 1px solid #edf2f7;
+    }
+
+    .sell-form .form-group {
+      margin-bottom: 24px;
+    }
+
+    .sell-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .sell-form input,
+    .sell-form textarea,
+    .sell-form select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #d1d9e6;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: border 0.2s;
+      background: white;
+    }
+
+    .sell-form input:focus,
+    .sell-form textarea:focus,
+    .sell-form select:focus {
+      outline: none;
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+
+    .sell-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .sell-form .btn-primary {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* ----- ABOUT US PAGE ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 20px 0 60px;
+    }
+
+    .about-grid .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .about-grid .about-text p {
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .about-grid .about-image {
+      border-radius: 40px;
+      height: 300px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef4fa;
+    }
+
+    .about-grid .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ----- CONTACT US PAGE ----- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 20px 0 60px;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-info .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-radius: 16px;
+      border: 1px solid #edf2f7;
+    }
+
+    .contact-info .contact-item i {
+      font-size: 1.4rem;
+      color: #1e3a5f;
+      width: 28px;
+    }
+
+    .contact-info .contact-item a {
+      color: #1f2937;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-info .contact-item a:hover {
+      color: #1e3a5f;
+    }
+
+    .contact-form {
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 40px;
+      border: 1px solid #edf2f7;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #d1d9e6;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: border 0.2s;
+      background: white;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form .btn-primary {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+        padding: 40px 0 60px;
+      }
+      .hero-content p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .hero-visual .highlight-card {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      .cta-block {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+        padding: 40px 28px;
+      }
+      .cta-block p {
+        max-width: 100%;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: start;
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-social a {
+        margin: 0 10px;
+      }
+      .sell-form {
+        padding: 28px 20px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .about-grid .about-image {
+        height: 200px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .contact-form {
+        padding: 28px 20px;
+      }
+      .slider-slide {
+        height: 350px;
+      }
+      .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+      }
+      .footer-brand p {
+        max-width: 100%;
+      }
+      .footer-col .contact-item {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .whatsapp-float {
+        width: 58px;
+        height: 58px;
+        font-size: 2.2rem;
+        bottom: 20px;
+        right: 20px;
+      }
+      .logo img {
+        height: 38px;
+      }
+      .logo-text {
+        font-size: 1.4rem;
+      }
+      .slider-slide {
+        height: 250px;
+      }
+      .slider-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+      }
+      .slider-btn.prev {
+        left: 8px;
+      }
+      .slider-btn.next {
+        right: 8px;
+      }
+      .slider-dots span {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ----- NAVIGATION ----- -->
+  <div class="container">
+    <nav class="navbar">
+      <a class="logo" onclick="showSection('home')">
+        <img src="website-team-logo.png" alt="Website Team Logo" />
+        <span class="logo-text">Website Team</span>
+      </a>
+      <div class="nav-links">
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('websites')">Websites</a>
+        <a onclick="showSection('showcase')">Showcase</a>
+        <a onclick="showSection('about')">About</a>
+        <a onclick="showSection('pricing')">Pricing</a>
+        <a onclick="showSection('contact')">Contact</a>
+        <a onclick="showSection('sell')" class="nav-cta"><i class="fas fa-store"></i> Sell yours</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: HOME (SLIDER FIRST, THEN HERO) -->
+  <!-- ============================================================ -->
+  <div id="section-home" class="page-section active">
+
+    <!-- ----- SLIDER SECTION (MOVED TO TOP) ----- -->
+    <div class="container">
+      <div class="slider-section">
+        <div class="slider-container">
+          <div class="slider-track" id="sliderTrack">
+            <div class="slider-slide">
+              <img src="slider1.jpg" alt="Website Project 1" />
+            </div>
+            <div class="slider-slide">
+              <img src="slider2.jpg" alt="Website Project 2" />
+            </div>
+            <!-- Duplicate slides for seamless looping -->
+            <div class="slider-slide">
+              <img src="slider1.jpg" alt="Website Project 1" />
+            </div>
+            <div class="slider-slide">
+              <img src="slider2.jpg" alt="Website Project 2" />
+            </div>
+          </div>
+          <button class="slider-btn prev" onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="slider-btn next" onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="slider-dots" id="sliderDots">
+            <span class="active" onclick="goToSlide(0)"></span>
+            <span onclick="goToSlide(1)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ----- HERO SECTION ----- -->
+    <div class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Premium <span>Websites</span> <br />Ready for You</h1>
+          <p>Handcrafted by our team in Kenya. Fully responsive, optimized for speed, and built to convert. Buy a site or let us build a custom one.</p>
+          <div class="hero-buttons">
+            <a onclick="showSection('websites')" class="btn-primary"><i class="fas fa-rocket"></i> Browse websites</a>
+            <a href="https://wa.me/254747135006?text=Hello%20Website%20Team%2C%20I'm%20interested%20in%20buying%20a%20website." class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="number">30+</span><span class="label">websites sold</span></div>
+            <div><span class="number">4.9★</span><span class="label">client rating</span></div>
+            <div><span class="number">24/7</span><span class="label">support</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="feature-badge"><i class="fas fa-mobile-screen"></i> Fully responsive</div>
+          <div class="feature-badge"><i class="fas fa-cart-shopping"></i> E‑commerce ready</div>
+          <div class="feature-badge"><i class="fas fa-cloud-arrow-up"></i> 1‑click deploy</div>
+          <div class="highlight-card">
+            <span><i class="fas fa-gem" style="margin-right: 10px;"></i> Featured site</span>
+            <span class="price-tag">KSh 10,000 <small>one‑time</small></span>
+            <span style="background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 60px; font-size: 0.9rem;">African Boychild</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: WEBSITES (E-COMMERCE GRID) -->
+  <!-- ============================================================ -->
+  <div id="section-websites" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-grid-2"></i> Our portfolio</span>
+      <h2 class="section-title">Websites for Sale</h2>
+      <p class="section-sub">Choose a ready-to-launch website from our portfolio. Each site is fully functional and can be yours for a one-time fee.</p>
+
+      <div class="website-grid" id="websiteGrid">
+        <!-- Cards will be rendered by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: SHOWCASE -->
+  <!-- ============================================================ -->
+  <div id="section-showcase" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-images"></i> Gallery</span>
+      <h2 class="section-title">Project Showcase</h2>
+      <p class="section-sub">A visual tour of the websites we've built. Each project represents our commitment to quality and innovation.</p>
+
+      <div class="showcase-grid" id="showcaseGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: ABOUT US -->
+  <!-- ============================================================ -->
+  <div id="section-about" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-info-circle"></i> About us</span>
+      <h2 class="section-title">Who We Are</h2>
+      <p class="section-sub">We are a team of passionate developers and designers dedicated to creating exceptional digital experiences.</p>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Building the Future, One Website at a Time</h3>
+          <p>Website Team is a Kenyan-based web design and development company that specializes in crafting affordable, reliable, and visually stunning websites. Our focus is on user experience, responsive design, and functionality, helping businesses build a strong, professional online presence that truly represents their brand and goals.</p>
+          <p>We believe that every business deserves a high-quality website that works. That's why we offer ready-to-launch websites at affordable prices, as well as fully custom solutions tailored to your specific needs.</p>
+          <p>With over 30 websites sold and a 4.9-star client rating, we have a proven track record of delivering exceptional results. Our team is committed to providing ongoing support, security, and optimization to ensure your website continues to perform at its best.</p>
+          <a onclick="showSection('contact')" class="btn-primary" style="margin-top: 12px;"><i class="fas fa-envelope"></i> Get in touch</a>
+        </div>
+        <div class="about-image">
+          <img src="about.jpg" alt="Website Team - About Us" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: PRICING -->
+  <!-- ============================================================ -->
+  <div id="section-pricing" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-tags"></i> Plans</span>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-sub">Choose the plan that fits your needs. All websites include full ownership, source code, and 30-day support.</p>
+
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">KSh 10,000 <small>one-time</small></div>
+          <ul>
+            <li><i class="fas fa-check"></i> 1 Website</li>
+            <li><i class="fas fa-check"></i> Fully responsive</li>
+            <li><i class="fas fa-check"></i> Source code included</li>
+            <li><i class="fas fa-check"></i> 30-day support</li>
+          </ul>
+          <a onclick="showSection('websites')" class="btn-primary"><i class="fas fa-shopping-cart"></i> Browse</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">KSh 25,000 <small>one-time</small></div>
+          <ul>
+            <li><i class="fas fa-check"></i> 1 Website + CMS</li>
+            <li><i class="fas fa-check"></i> Fully responsive</li>
+            <li><i class="fas fa-check"></i> Source code + database</li>
+            <li><i class="fas fa-check"></i> 90-day support</li>
+            <li><i class="fas fa-check"></i> SEO optimized</li>
+          </ul>
+          <a href="https://wa.me/254747135006?text=Hello%2C%20I'm%20interested%20in%20the%20Business%20plan." class="btn-primary"><i class="fab fa-whatsapp"></i> Enquire</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Custom</div>
+          <div class="plan-price">KSh 50,000+ <small>one-time</small></div>
+          <ul>
+            <li><i class="fas fa-check"></i> Fully custom design</li>
+            <li><i class="fas fa-check"></i> E-commerce ready</li>
+            <li><i class="fas fa-check"></i> Source code + database</li>
+            <li><i class="fas fa-check"></i> 1-year support</li>
+            <li><i class="fas fa-check"></i> SEO + performance tuning</li>
+          </ul>
+          <a href="https://wa.me/254747135006?text=Hello%2C%20I'm%20interested%20in%20a%20Custom%20website." class="btn-primary"><i class="fab fa-whatsapp"></i> Contact us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: CONTACT US -->
+  <!-- ============================================================ -->
+  <div id="section-contact" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-address-card"></i> Get in touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Have a question or want to buy a website? Reach out to us and we'll get back to you within 24 hours.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Let's Talk</h3>
+          <p style="color: #4b5563; margin-bottom: 24px;">We're here to help you find the perfect website for your business. Whether you want to buy a ready-made site or need a custom solution, we've got you covered.</p>
+          
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <a href="tel:+254747135006">+254 747 135 006</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:hello@websiteteam.co.ke">hello@websiteteam.co.ke</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Nairobi, Kenya</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Monday - Saturday: 8:00 AM - 6:00 PM</span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/254747135006">Chat on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Send us a message</h3>
+          <form id="contactForm" onsubmit="handleContactForm(event)">
+            <div class="form-group">
+              <label for="contactName">Your Name *</label>
+              <input type="text" id="contactName" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Your Email *</label>
+              <input type="email" id="contactEmail" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone Number</label>
+              <input type="tel" id="contactPhone" placeholder="+254 700 000 000" />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message *</label>
+              <textarea id="contactMessage" placeholder="Tell us about your project or which website you're interested in..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <div id="contactFormFeedback" style="margin-top: 16px; text-align: center; display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION: SELL YOUR SITE -->
+  <!-- ============================================================ -->
+  <div id="section-sell" class="page-section">
+    <div class="container">
+      <span class="section-label"><i class="fas fa-handshake"></i> Sell</span>
+      <h2 class="section-title">List Your Website</h2>
+      <p class="section-sub">Have a website you'd like to sell? Fill out the form below and our team will get back to you within 24 hours with a valuation.</p>
+
+      <div class="sell-form">
+        <form id="sellForm" onsubmit="handleSellForm(event)">
+          <div class="form-group">
+            <label for="siteName">Website Name *</label>
+            <input type="text" id="siteName" placeholder="e.g. MyAwesomeSite" required />
+          </div>
+          <div class="form-group">
+            <label for="siteUrl">Website URL</label>
+            <input type="url" id="siteUrl" placeholder="https://example.com" />
+          </div>
+          <div class="form-group">
+            <label for="siteCategory">Category *</label>
+            <select id="siteCategory" required>
+              <option value="">Select a category</option>
+              <option value="ecommerce">E-commerce</option>
+              <option value="blog">Blog / Content</option>
+              <option value="portfolio">Portfolio</option>
+              <option value="business">Business / Corporate</option>
+              <option value="education">Education</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sitePrice">Asking Price (KSh) *</label>
+            <input type="number" id="sitePrice" placeholder="e.g. 15000" required />
+          </div>
+          <div class="form-group">
+            <label for="siteDescription">Brief Description *</label>
+            <textarea id="siteDescription" placeholder="Tell us about the website, its features, traffic, revenue, etc." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sellerName">Your Name *</label>
+            <input type="text" id="sellerName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="sellerEmail">Your Email *</label>
+            <input type="email" id="sellerEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="sellerPhone">Phone Number</label>
+            <input type="tel" id="sellerPhone" placeholder="+254 700 000 000" />
+          </div>
+          <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Listing</button>
+        </form>
+        <div id="sellFormFeedback" style="margin-top: 20px; text-align: center; display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CTA : SELL YOUR WEBSITE (visible on all pages except 'sell') -->
+  <!-- ============================================================ -->
+  <div class="container" id="ctaGlobal">
+    <div class="cta-block">
+      <div>
+        <h2>Have a website to sell?</h2>
+        <p>We buy high‑quality websites or sell them for you. Get a free valuation in 24 hours.</p>
+      </div>
+      <a onclick="showSection('sell')" class="btn-primary"><i class="fas fa-arrow-right"></i> List your website</a>
+    </div>
+  </div>
+
+  <!-- ----- WHATSAPP FLOATING BUTTON (API) ----- -->
+  <a href="https://wa.me/254747135006?text=Hello%20Website%20Team%2C%20I'm%20interested%20in%20buying%20a%20website." 
+     class="whatsapp-float" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ----- FOOTER (REDESIGNED) ----- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Website Team</h3>
+          <p>We craft affordable, reliable, and visually stunning websites that help businesses build a strong, professional online presence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a onclick="showSection('home')">Home</a>
+          <a onclick="showSection('websites')">Websites</a>
+          <a onclick="showSection('showcase')">Showcase</a>
+          <a onclick="showSection('about')">About</a>
+          <a onclick="showSection('pricing')">Pricing</a>
+          <a onclick="showSection('contact')">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Website Design</a>
+          <a href="#">E-Commerce Solutions</a>
+          <a href="#">SEO Optimization</a>
+          <a href="#">Website Maintenance</a>
+          <a href="#">Custom Development</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <a href="tel:+254747135006">+254 747 135 006</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:hello@websiteteam.co.ke">hello@websiteteam.co.ke</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Nairobi, Kenya</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon - Sat: 8AM - 6PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Website Team. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT: NAVIGATION + WEBSITE DATA + SLIDER -->
+  <!-- ============================================================ -->
+  <script>
+    // ----- WEBSITE DATA (from Deloway portfolio) -----
+    const websites = [
+      { name: 'African Boychild Network', desc: 'Community-focused platform for the African Boychild initiative. Built with a modern, responsive design and integrated social features.', icon: 'fa-globe-africa' },
+      { name: 'Ricatti College', desc: 'Professional educational institution website with course listings, student portals, and event management features.', icon: 'fa-graduation-cap' },
+      { name: 'Silvalit Beauty Hub', desc: 'Elegant beauty and wellness platform with appointment booking, product showcases, and customer review integration.', icon: 'fa-spa' },
+      { name: 'Gypco Interiors & Electricals', desc: 'Comprehensive service website for interior design and electrical solutions, featuring project galleries and service catalogs.', icon: 'fa-paint-roller' },
+      { name: 'Stykés', desc: 'Creative brand and design portfolio showcasing unique visual identities, with a sleek and modern interface.', icon: 'fa-palette' },
+      { name: 'Africanas', desc: 'Cultural brand platform with a strong visual identity, designed to celebrate and promote African heritage and products.', icon: 'fa-flag' },
+      { name: 'Admore Toners', desc: 'E-commerce ready website for toner and printing solutions, with product listings, cart functionality, and order management.', icon: 'fa-print' },
+      { name: 'Proguardeast Africa', desc: 'Security and protection services website with service listings, client testimonials, and a professional corporate layout.', icon: 'fa-shield' },
+      { name: 'Steel Prefabs', desc: 'Industrial construction website showcasing prefabricated steel solutions, with project portfolios and technical specifications.', icon: 'fa-industry' },
+      { name: 'Madaci', desc: 'Luxury brand website with a sophisticated, minimalist design. Perfect for high-end products or premium services.', icon: 'fa-crown' },
+      { name: 'ElectroCart', desc: 'Full-featured e-commerce website for electronics, with product filtering, customer reviews, and secure payment integration.', icon: 'fa-bolt' },
+      { name: 'Charikeno Office Express', desc: 'Corporate office solutions website with service catalogs, client login areas, and resource management features.', icon: 'fa-building' },
+      { name: 'Galaxy Hospital', desc: 'Healthcare website with appointment scheduling, doctor profiles, patient testimonials, and medical resource sections.', icon: 'fa-heartbeat' },
+      { name: 'Ecobreathe For Cities', desc: 'Environmental sustainability platform with resource hubs, interactive maps, and community engagement features.', icon: 'fa-leaf' },
+      { name: 'Kitchen Granite & Home Interiors', desc: 'Interior design and renovation website with gallery showcases, material catalogs, and client consultation portals.', icon: 'fa-home' },
+      { name: 'Dexterafrik', desc: 'Non-profit and social impact platform with donation integration, project updates, and volunteer management.', icon: 'fa-hand-holding-heart' },
+      { name: 'Cosdra Consultant', desc: 'Professional consulting firm website with service breakdowns, case studies, and client portal access.', icon: 'fa-user-tie' },
+      { name: 'School Mall Bookshop', desc: 'Educational book retail platform with inventory management, student discounts, and bulk ordering capabilities.', icon: 'fa-book' },
+      { name: 'Agape Child Support', desc: 'Child welfare and support organization website with donation portals, volunteer sign-up, and impact storytelling.', icon: 'fa-child' },
+      { name: 'Ottomatic Logistics', desc: 'Logistics and supply chain management website with real-time tracking, fleet management, and delivery scheduling.', icon: 'fa-truck' },
+      { name: 'Mandela Green', desc: 'Environmental conservation and green energy platform with educational content, project showcases, and community forums.', icon: 'fa-tree' },
+      { name: 'Azzimuth Technologies', desc: 'Tech solutions and IT services website with product showcases, client portfolios, and a knowledge base.', icon: 'fa-microchip' },
+      { name: 'Lily Academy', desc: 'Online learning platform with course management, student progress tracking, and interactive lesson delivery.', icon: 'fa-school' },
+      { name: 'Flex Office Solutions', desc: 'Workspace and office solutions website with virtual tours, booking systems, and flexible lease management.', icon: 'fa-chair' },
+      { name: 'Laptopia Hub Technologies', desc: 'Tech retail and repair website with product listings, service booking, and customer support integration.', icon: 'fa-laptop' },
+      { name: 'Mastertec Solution Limited', desc: 'Engineering and technical solutions website with project portfolios, client testimonials, and service catalogs.', icon: 'fa-cogs' }
+    ];
+
+    // ----- RENDER WEBSITES (Buy button now goes to Contact page) -----
+    function renderWebsites() {
+      const grid = document.getElementById('websiteGrid');
+      grid.innerHTML = websites.map(site => `
+        <div class="website-card">
+          <div class="card-icon"><i class="fas ${site.icon}"></i></div>
+          <h3>${site.name}</h3>
+          <p>${site.desc}</p>
+          <div class="card-footer">
+            <span class="price">KSh 10,000</span>
+            <a onclick="showSection('contact')" class="btn-buy"><i class="fas fa-bolt"></i> Buy</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ----- RENDER SHOWCASE -----
+    function renderShowcase() {
+      const grid = document.getElementById('showcaseGrid');
+      grid.innerHTML = websites.map(site => `
+        <div class="showcase-item">
+          <div class="showcase-img"><i class="fas ${site.icon}"></i></div>
+          <div class="showcase-body">
+            <h3>${site.name}</h3>
+            <p>${site.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ----- NAVIGATION -----
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      
+      // Show target section
+      const target = document.getElementById('section-' + sectionId);
+      if (target) target.classList.add('active');
+      
+      // Show/hide global CTA (hide on 'sell' page)
+      const cta = document.getElementById('ctaGlobal');
+      if (sectionId === 'sell') {
+        cta.style.display = 'none';
+      } else {
+        cta.style.display = 'flex';
+      }
+      
+      // Scroll to top of the section
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // Reset slider if on home page
+      if (sectionId === 'home') {
+        setTimeout(() => {
+          currentSlide = 0;
+          updateSlider();
+        }, 300);
+      }
+    }
+
+    // ----- SELL FORM HANDLER -----
+    function handleSellForm(e) {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('siteName').value,
+        url: document.getElementById('siteUrl').value,
+        category: document.getElementById('siteCategory').value,
+        price: document.getElementById('sitePrice').value,
+        description: document.getElementById('siteDescription').value,
+        seller: document.getElementById('sellerName').value,
+        email: document.getElementById('sellerEmail').value,
+        phone: document.getElementById('sellerPhone').value
+      };
+      
+      const message = `Hello Website Team,%0A%0AI would like to sell my website:%0A%0A📌 Name: ${formData.name}%0A🔗 URL: ${formData.url || 'Not provided'}%0A📂 Category: ${formData.category}%0A💰 Price: KSh ${formData.price}%0A📝 Description: ${formData.description}%0A%0A👤 Seller: ${formData.seller}%0A📧 Email: ${formData.email}%0A📱 Phone: ${formData.phone || 'Not provided'}`;
+      
+      window.open(`https://wa.me/254747135006?text=${message}`, '_blank');
+      
+      const feedback = document.getElementById('sellFormFeedback');
+      feedback.style.display = 'block';
+      feedback.innerHTML = `<div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 16px;">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> 
+        Your listing has been submitted! You'll be redirected to WhatsApp to complete the process.
+      </div>`;
+      
+      setTimeout(() => {
+        document.getElementById('sellForm').reset();
+        feedback.style.display = 'none';
+      }, 5000);
+    }
+
+    // ----- CONTACT FORM HANDLER -----
+    function handleContactForm(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const message = document.getElementById('contactMessage').value;
+      
+      const whatsappMsg = `Hello Website Team,%0A%0ANew contact form submission:%0A%0A👤 Name: ${name}%0A📧 Email: ${email}%0A📱 Phone: ${phone || 'Not provided'}%0A📝 Message: ${message}`;
+      
+      window.open(`https://wa.me/254747135006?text=${whatsappMsg}`, '_blank');
+      
+      const feedback = document.getElementById('contactFormFeedback');
+      feedback.style.display = 'block';
+      feedback.innerHTML = `<div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 16px;">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> 
+        Your message has been sent! You'll be redirected to WhatsApp to complete the process.
+      </div>`;
+      
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+        feedback.style.display = 'none';
+      }, 5000);
+    }
+
+    // ----- SLIDER FUNCTIONALITY -----
+    let currentSlide = 0;
+    const totalSlides = 2;
+    let autoSlideInterval;
+
+    function updateSlider() {
+      const track = document.getElementById('sliderTrack');
+      // Use modulo to loop through slides
+      const slideIndex = currentSlide % totalSlides;
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+      // Update dots
+      const dots = document.querySelectorAll('.slider-dots span');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === slideIndex);
+      });
+    }
+
+    function moveSlider(direction) {
+      currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlideInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlider();
+      }, 5000);
+    }
+
+    // ----- INIT -----
+    renderWebsites();
+    renderShowcase();
+    updateSlider();
+    resetAutoSlide();
+
+    // Pause auto-slide on hover
+    const sliderContainer = document.querySelector('.slider-container');
+    if (sliderContainer) {
+      sliderContainer.addEventListener('mouseenter', () => {
+        clearInterval(autoSlideInterval);
+      });
+      sliderContainer.addEventListener('mouseleave', () => {
+        resetAutoSlide();
+      });
+    }
+  </script>
+
+</body>
+</html>
