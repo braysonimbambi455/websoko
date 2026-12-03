@@ -125,14 +125,14 @@
 
     /* ----- LARGER LOGO ----- */
     .logo img {
-      height: 78px;        /* increased from 48px */
+      height: 78px;
       width: auto;
       display: block;
     }
 
     .logo-text {
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;   /* increased from 1.8rem */
+      font-size: 2.2rem;
       font-weight: 700;
       letter-spacing: -0.5px;
       color: #111827;
@@ -170,7 +170,7 @@
       color: white !important;
     }
 
-    /* ----- SLIDER SECTION (MOVED TO TOP) ----- */
+    /* ----- SLIDER SECTION ----- */
     .slider-section {
       padding: 40px 0 60px;
     }
@@ -1062,7 +1062,7 @@
         right: 20px;
       }
       .logo img {
-        height: 62px;      /* still larger on mobile */
+        height: 62px;
       }
       .logo-text {
         font-size: 1.8rem;
@@ -1110,11 +1110,11 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- SECTION: HOME (SLIDER FIRST, THEN HERO) -->
+  <!-- SECTION: HOME -->
   <!-- ============================================================ -->
   <div id="section-home" class="page-section active">
 
-    <!-- ----- SLIDER SECTION (MOVED TO TOP) ----- -->
+    <!-- ----- SLIDER SECTION ----- -->
     <div class="container">
       <div class="slider-section">
         <div class="slider-container">
@@ -1125,7 +1125,6 @@
             <div class="slider-slide">
               <img src="slider2.jpg" alt="Website Project 2" />
             </div>
-            <!-- Duplicate slides for seamless looping -->
             <div class="slider-slide">
               <img src="slider1.jpg" alt="Website Project 1" />
             </div>
@@ -1166,7 +1165,7 @@
           <div class="highlight-card">
             <span><i class="fas fa-gem" style="margin-right: 10px;"></i> Featured site</span>
             <span class="price-tag">KSh 10,000 <small>one‑time</small></span>
-            <span style="background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 60px; font-size: 0.9rem;">African Boychild</span>
+            <span style="background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 60px; font-size: 0.9rem;">Foxwide</span>
           </div>
         </div>
       </section>
@@ -1174,7 +1173,7 @@
   </div>
 
   <!-- ============================================================ -->
-  <!-- SECTION: WEBSITES (E-COMMERCE GRID) -->
+  <!-- SECTION: WEBSITES (UPDATED WITH NEW PORTFOLIO) -->
   <!-- ============================================================ -->
   <div id="section-websites" class="page-section">
     <div class="container">
@@ -1183,7 +1182,7 @@
       <p class="section-sub">Choose a ready-to-launch website from our portfolio. Each site is fully functional and can be yours for a one-time fee.</p>
 
       <div class="website-grid" id="websiteGrid">
-        <!-- Cards will be rendered by JavaScript -->
+        <!-- Cards rendered by JavaScript -->
       </div>
     </div>
   </div>
@@ -1419,7 +1418,7 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- ----- FOOTER (REDESIGNED) ----- -->
+  <!-- ----- FOOTER ----- -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -1477,40 +1476,56 @@
   </footer>
 
   <!-- ============================================================ -->
-  <!-- JAVASCRIPT: NAVIGATION + WEBSITE DATA + SLIDER -->
+  <!-- JAVASCRIPT: NAVIGATION + WEBSITE DATA (UPDATED) + SLIDER -->
   <!-- ============================================================ -->
   <script>
-    // ----- WEBSITE DATA (from Deloway portfolio) -----
+    // ----- UPDATED WEBSITE DATA -----
     const websites = [
-      { name: 'African Boychild Network', desc: 'Community-focused platform for the African Boychild initiative. Built with a modern, responsive design and integrated social features.', icon: 'fa-globe-africa' },
-      { name: 'Ricatti College', desc: 'Professional educational institution website with course listings, student portals, and event management features.', icon: 'fa-graduation-cap' },
-      { name: 'Silvalit Beauty Hub', desc: 'Elegant beauty and wellness platform with appointment booking, product showcases, and customer review integration.', icon: 'fa-spa' },
-      { name: 'Gypco Interiors & Electricals', desc: 'Comprehensive service website for interior design and electrical solutions, featuring project galleries and service catalogs.', icon: 'fa-paint-roller' },
-      { name: 'Stykés', desc: 'Creative brand and design portfolio showcasing unique visual identities, with a sleek and modern interface.', icon: 'fa-palette' },
-      { name: 'Africanas', desc: 'Cultural brand platform with a strong visual identity, designed to celebrate and promote African heritage and products.', icon: 'fa-flag' },
-      { name: 'Admore Toners', desc: 'E-commerce ready website for toner and printing solutions, with product listings, cart functionality, and order management.', icon: 'fa-print' },
-      { name: 'Proguardeast Africa', desc: 'Security and protection services website with service listings, client testimonials, and a professional corporate layout.', icon: 'fa-shield' },
-      { name: 'Steel Prefabs', desc: 'Industrial construction website showcasing prefabricated steel solutions, with project portfolios and technical specifications.', icon: 'fa-industry' },
-      { name: 'Madaci', desc: 'Luxury brand website with a sophisticated, minimalist design. Perfect for high-end products or premium services.', icon: 'fa-crown' },
-      { name: 'ElectroCart', desc: 'Full-featured e-commerce website for electronics, with product filtering, customer reviews, and secure payment integration.', icon: 'fa-bolt' },
-      { name: 'Charikeno Office Express', desc: 'Corporate office solutions website with service catalogs, client login areas, and resource management features.', icon: 'fa-building' },
-      { name: 'Galaxy Hospital', desc: 'Healthcare website with appointment scheduling, doctor profiles, patient testimonials, and medical resource sections.', icon: 'fa-heartbeat' },
-      { name: 'Ecobreathe For Cities', desc: 'Environmental sustainability platform with resource hubs, interactive maps, and community engagement features.', icon: 'fa-leaf' },
-      { name: 'Kitchen Granite & Home Interiors', desc: 'Interior design and renovation website with gallery showcases, material catalogs, and client consultation portals.', icon: 'fa-home' },
-      { name: 'Dexterafrik', desc: 'Non-profit and social impact platform with donation integration, project updates, and volunteer management.', icon: 'fa-hand-holding-heart' },
-      { name: 'Cosdra Consultant', desc: 'Professional consulting firm website with service breakdowns, case studies, and client portal access.', icon: 'fa-user-tie' },
-      { name: 'School Mall Bookshop', desc: 'Educational book retail platform with inventory management, student discounts, and bulk ordering capabilities.', icon: 'fa-book' },
-      { name: 'Agape Child Support', desc: 'Child welfare and support organization website with donation portals, volunteer sign-up, and impact storytelling.', icon: 'fa-child' },
-      { name: 'Ottomatic Logistics', desc: 'Logistics and supply chain management website with real-time tracking, fleet management, and delivery scheduling.', icon: 'fa-truck' },
-      { name: 'Mandela Green', desc: 'Environmental conservation and green energy platform with educational content, project showcases, and community forums.', icon: 'fa-tree' },
-      { name: 'Azzimuth Technologies', desc: 'Tech solutions and IT services website with product showcases, client portfolios, and a knowledge base.', icon: 'fa-microchip' },
-      { name: 'Lily Academy', desc: 'Online learning platform with course management, student progress tracking, and interactive lesson delivery.', icon: 'fa-school' },
-      { name: 'Flex Office Solutions', desc: 'Workspace and office solutions website with virtual tours, booking systems, and flexible lease management.', icon: 'fa-chair' },
-      { name: 'Laptopia Hub Technologies', desc: 'Tech retail and repair website with product listings, service booking, and customer support integration.', icon: 'fa-laptop' },
-      { name: 'Mastertec Solution Limited', desc: 'Engineering and technical solutions website with project portfolios, client testimonials, and service catalogs.', icon: 'fa-cogs' }
+      {
+        name: 'Foxwide Company Limited',
+        desc: 'IT solutions provider in Kenya. Offers computer repair, web & app development, CCTV, networking, and digital marketing. Trusted by businesses, with 20+ projects and 24/7 support.',
+        icon: 'fa-microchip',
+        price: 'KSh 15,000',
+        url: 'https://foxwide-computer-solutions.vercel.app'
+      },
+      {
+        name: 'TaskVera',
+        desc: 'Freelance marketplace connecting skilled Kenyan professionals with businesses. Post gigs, collaborate, and get paid via M-Pesa. Built with Next.js, TypeScript, and Supabase.',
+        icon: 'fa-briefcase',
+        price: 'KSh 12,000',
+        url: 'https://www.taskvera.co.ke'
+      },
+      {
+        name: 'DevToolkit Hub',
+        desc: 'Comprehensive online toolkit for developers with 50+ curated tools: JSON formatter, regex tester, API clients, design utilities, and more. Essential for productivity.',
+        icon: 'fa-code',
+        price: 'KSh 18,000',
+        url: 'https://developer-toolkit-hub.vercel.app'
+      },
+      {
+        name: 'SSD Lifespan Analyzer',
+        desc: 'Python-based tool that detects SSD model, reads SMART data, and calculates remaining lifespan. Available as a standalone EXE or script for Windows, Linux, and Mac.',
+        icon: 'fa-hard-drive',
+        price: 'KSh 8,000',
+        url: 'https://ssd-lifespan-analyzer.vercel.app'
+      },
+      {
+        name: 'Embogo Veterinary Services',
+        desc: 'Professional veterinary services and farm solutions for Kenyan farmers. Animal health products, expert diagnosis, crop solutions, and farm equipment. Led by Dr. Mondi since 2022.',
+        icon: 'fa-paw',
+        price: 'KSh 10,000',
+        url: 'https://embogoveterinary.vercel.app'
+      },
+      {
+        name: 'Cotland Properties Ltd',
+        desc: 'Trusted property management company in Kenya. Offers rent collection, maintenance, tenant evaluation, and service charge administration. Managing 200+ properties with 10+ years experience.',
+        icon: 'fa-building',
+        price: 'KSh 20,000',
+        url: 'https://www.cotlandproperties.co.ke'
+      }
     ];
 
-    // ----- RENDER WEBSITES (Buy button now goes to Contact page) -----
+    // ----- RENDER WEBSITES -----
     function renderWebsites() {
       const grid = document.getElementById('websiteGrid');
       grid.innerHTML = websites.map(site => `
@@ -1519,7 +1534,7 @@
           <h3>${site.name}</h3>
           <p>${site.desc}</p>
           <div class="card-footer">
-            <span class="price">KSh 10,000</span>
+            <span class="price">${site.price} <small>one-time</small></span>
             <a onclick="showSection('contact')" class="btn-buy"><i class="fas fa-bolt"></i> Buy</a>
           </div>
         </div>
@@ -1542,27 +1557,21 @@
 
     // ----- NAVIGATION -----
     function showSection(sectionId) {
-      // Hide all sections
       document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-      
-      // Show target section
       const target = document.getElementById('section-' + sectionId);
       if (target) target.classList.add('active');
-      
-      // Show/hide global CTA (hide on 'sell' page)
+
       const cta = document.getElementById('ctaGlobal');
       if (sectionId === 'sell') {
         cta.style.display = 'none';
       } else {
         cta.style.display = 'flex';
       }
-      
-      // Scroll to top of the section
+
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      // Reset slider if on home page
       if (sectionId === 'home') {
         setTimeout(() => {
           currentSlide = 0;
@@ -1574,7 +1583,6 @@
     // ----- SELL FORM HANDLER -----
     function handleSellForm(e) {
       e.preventDefault();
-      
       const formData = {
         name: document.getElementById('siteName').value,
         url: document.getElementById('siteUrl').value,
@@ -1585,18 +1593,14 @@
         email: document.getElementById('sellerEmail').value,
         phone: document.getElementById('sellerPhone').value
       };
-      
       const message = `Hello WebSoko,%0A%0AI would like to sell my website:%0A%0A📌 Name: ${formData.name}%0A🔗 URL: ${formData.url || 'Not provided'}%0A📂 Category: ${formData.category}%0A💰 Price: KSh ${formData.price}%0A📝 Description: ${formData.description}%0A%0A👤 Seller: ${formData.seller}%0A📧 Email: ${formData.email}%0A📱 Phone: ${formData.phone || 'Not provided'}`;
-      
       window.open(`https://wa.me/254793814747?text=${message}`, '_blank');
-      
       const feedback = document.getElementById('sellFormFeedback');
       feedback.style.display = 'block';
       feedback.innerHTML = `<div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 16px;">
         <i class="fas fa-check-circle" style="margin-right: 8px;"></i> 
         Your listing has been submitted! You'll be redirected to WhatsApp to complete the process.
       </div>`;
-      
       setTimeout(() => {
         document.getElementById('sellForm').reset();
         feedback.style.display = 'none';
@@ -1606,23 +1610,18 @@
     // ----- CONTACT FORM HANDLER -----
     function handleContactForm(e) {
       e.preventDefault();
-      
       const name = document.getElementById('contactName').value;
       const email = document.getElementById('contactEmail').value;
       const phone = document.getElementById('contactPhone').value;
       const message = document.getElementById('contactMessage').value;
-      
       const whatsappMsg = `Hello WebSoko,%0A%0ANew contact form submission:%0A%0A👤 Name: ${name}%0A📧 Email: ${email}%0A📱 Phone: ${phone || 'Not provided'}%0A📝 Message: ${message}`;
-      
       window.open(`https://wa.me/254793814747?text=${whatsappMsg}`, '_blank');
-      
       const feedback = document.getElementById('contactFormFeedback');
       feedback.style.display = 'block';
       feedback.innerHTML = `<div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 16px;">
         <i class="fas fa-check-circle" style="margin-right: 8px;"></i> 
         Your message has been sent! You'll be redirected to WhatsApp to complete the process.
       </div>`;
-      
       setTimeout(() => {
         document.getElementById('contactForm').reset();
         feedback.style.display = 'none';
@@ -1636,11 +1635,8 @@
 
     function updateSlider() {
       const track = document.getElementById('sliderTrack');
-      // Use modulo to loop through slides
       const slideIndex = currentSlide % totalSlides;
       track.style.transform = `translateX(-${slideIndex * 100}%)`;
-
-      // Update dots
       const dots = document.querySelectorAll('.slider-dots span');
       dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === slideIndex);
@@ -1673,7 +1669,6 @@
     updateSlider();
     resetAutoSlide();
 
-    // Pause auto-slide on hover
     const sliderContainer = document.querySelector('.slider-container');
     if (sliderContainer) {
       sliderContainer.addEventListener('mouseenter', () => {
