@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showcase · WebSoko</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="websoko-logo.jpg" alt="WebSoko Logo" />
+        <span class="logo-text">WebSoko</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="websites.html">Websites</a>
+        <a href="showcase.html">Showcase</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="sell.html" class="nav-cta"><i class="fas fa-store"></i> Sell yours</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <span class="section-label"><i class="fas fa-images"></i> Gallery</span>
+    <h2 class="section-title">Project Showcase</h2>
+    <p class="section-sub">A visual tour of the websites we've built. Each project represents our commitment to quality and innovation.</p>
+    <div class="showcase-grid" id="showcaseGrid"></div>
+  </div>
+
+  <div class="container" id="ctaGlobal">
+    <div class="cta-block">
+      <div>
+        <h2>Have a website to sell?</h2>
+        <p>We buy high‑quality websites or sell them for you. Get a free valuation in 24 hours.</p>
+      </div>
+      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right"></i> List your website</a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20buying%20a%20website." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>WebSoko</h3>
+          <p>We craft affordable, reliable, and visually stunning websites that help businesses build a strong, professional online presence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="websites.html">Websites</a>
+          <a href="showcase.html">Showcase</a>
+          <a href="about.html">About</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Website Design</a>
+          <a href="#">E-Commerce Solutions</a>
+          <a href="#">SEO Optimization</a>
+          <a href="#">Website Maintenance</a>
+          <a href="#">Custom Development</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+254793814747">0793 814 747</a></div>
+          <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
+          <div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat: 8AM - 6PM</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 WebSoko. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/254793814747"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const websites = [
+      { name: 'Foxwide Company Limited', desc: 'IT solutions provider in Kenya. Offers computer repair, web & app development, CCTV, networking, and digital marketing. Trusted by businesses, with 20+ projects and 24/7 support.', icon: 'fa-microchip' },
+      { name: 'TaskVera', desc: 'Freelance marketplace connecting skilled Kenyan professionals with businesses. Post gigs, collaborate, and get paid via M-Pesa. Built with Next.js, TypeScript, and Supabase.', icon: 'fa-briefcase' },
+      { name: 'DevToolkit Hub', desc: 'Comprehensive online toolkit for developers with 50+ curated tools: JSON formatter, regex tester, API clients, design utilities, and more. Essential for productivity.', icon: 'fa-code' },
+      { name: 'SSD Lifespan Analyzer', desc: 'Python-based tool that detects SSD model, reads SMART data, and calculates remaining lifespan. Available as a standalone EXE or script for Windows, Linux, and Mac.', icon: 'fa-hard-drive' },
+      { name: 'Embogo Veterinary Services', desc: 'Professional veterinary services and farm solutions for Kenyan farmers. Animal health products, expert diagnosis, crop solutions, and farm equipment. Led by Dr. Mondi since 2022.', icon: 'fa-paw' },
+      { name: 'Cotland Properties Ltd', desc: 'Trusted property management company in Kenya. Offers rent collection, maintenance, tenant evaluation, and service charge administration. Managing 200+ properties with 10+ years experience.', icon: 'fa-building' }
+    ];
+
+    function renderShowcase() {
+      const grid = document.getElementById('showcaseGrid');
+      if (!grid) return;
+      grid.innerHTML = websites.map(site => `
+        <div class="showcase-item">
+          <div class="showcase-img"><i class="fas ${site.icon}"></i></div>
+          <div class="showcase-body">
+            <h3>${site.name}</h3>
+            <p>${site.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderShowcase();
+  </script>
+</body>
+</html>

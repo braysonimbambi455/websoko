@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us · WebSoko</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="websoko-logo.jpg" alt="WebSoko Logo" />
+        <span class="logo-text">WebSoko</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="websites.html">Websites</a>
+        <a href="showcase.html">Showcase</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="sell.html" class="nav-cta"><i class="fas fa-store"></i> Sell yours</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <span class="section-label"><i class="fas fa-address-card"></i> Get in touch</span>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Have a question or want to buy a website? Reach out to us and we'll get back to you within 24 hours.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Talk</h3>
+        <p style="color: #4b5563; margin-bottom: 24px;">We're here to help you find the perfect website for your business. Whether you want to buy a ready-made site or need a custom solution, we've got you covered.</p>
+        
+        <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+254793814747">0793 814 747</a></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
+        <div class="contact-item"><i class="fas fa-clock"></i><span>Monday - Saturday: 8:00 AM - 6:00 PM</span></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/254793814747">Chat on WhatsApp</a></div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Send us a message</h3>
+        <form id="contactForm" onsubmit="handleContactForm(event)">
+          <div class="form-group">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Your Email *</label>
+            <input type="email" id="contactEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">Phone Number</label>
+            <input type="tel" id="contactPhone" placeholder="+254 700 000 000" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" placeholder="Tell us about your project or which website you're interested in..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+        <div id="contactFormFeedback" style="margin-top: 16px; text-align: center; display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="ctaGlobal">
+    <div class="cta-block">
+      <div>
+        <h2>Have a website to sell?</h2>
+        <p>We buy high‑quality websites or sell them for you. Get a free valuation in 24 hours.</p>
+      </div>
+      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right"></i> List your website</a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20buying%20a%20website." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>WebSoko</h3>
+          <p>We craft affordable, reliable, and visually stunning websites that help businesses build a strong, professional online presence.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="websites.html">Websites</a>
+          <a href="showcase.html">Showcase</a>
+          <a href="about.html">About</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Website Design</a>
+          <a href="#">E-Commerce Solutions</a>
+          <a href="#">SEO Optimization</a>
+          <a href="#">Website Maintenance</a>
+          <a href="#">Custom Development</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+254793814747">0793 814 747</a></div>
+          <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
+          <div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat: 8AM - 6PM</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 WebSoko. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/254793814747"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      const message = document.getElementById('contactMessage').value;
+      const whatsappMsg = `Hello WebSoko,%0A%0ANew contact form submission:%0A%0A👤 Name: ${name}%0A📧 Email: ${email}%0A📱 Phone: ${phone || 'Not provided'}%0A📝 Message: ${message}`;
+      window.open(`https://wa.me/254793814747?text=${whatsappMsg}`, '_blank');
+      const feedback = document.getElementById('contactFormFeedback');
+      feedback.style.display = 'block';
+      feedback.innerHTML = `<div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 16px;">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i> 
+        Your message has been sent! You'll be redirected to WhatsApp to complete the process.
+      </div>`;
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+        feedback.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
