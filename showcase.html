@@ -3,12 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Showcase · WebSoko</title>
+  <title>Project Showcase · WebSoko</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    /* Force exactly 3 items per row on desktop for a consistent gallery look */
+    .showcase-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+    
+    /* Override the default gradient background to properly display images */
+    .showcase-item .showcase-img {
+      background: #f0f4fb !important;
+      font-size: 0 !important; /* Hides any leftover icon text */
+    }
+
+    /* Responsive adjustments: 2 columns on tablets, 1 on mobile */
+    @media (max-width: 1024px) {
+      .showcase-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .showcase-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -32,8 +57,8 @@
 
   <div class="container">
     <span class="section-label"><i class="fas fa-images"></i> Gallery</span>
-    <h2 class="section-title">Project Showcase</h2>
-    <p class="section-sub">A visual tour of the websites we've built. Each project represents our commitment to quality and innovation.</p>
+    <h2 class="section-title">Our Project Showcase</h2>
+    <p class="section-sub">A visual tour of our customizable website templates. Each project represents our commitment to quality, responsive design, and innovation.</p>
     <div class="showcase-grid" id="showcaseGrid"></div>
   </div>
 
@@ -47,7 +72,7 @@
     </div>
   </div>
 
-  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20buying%20a%20website." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
@@ -97,27 +122,65 @@
 
   <script>
     const websites = [
-      { name: 'Foxwide Company Limited', desc: 'IT solutions provider in Kenya. Offers computer repair, web & app development, CCTV, networking, and digital marketing. Trusted by businesses, with 20+ projects and 24/7 support.', icon: 'fa-microchip' },
-      { name: 'TaskVera', desc: 'Freelance marketplace connecting skilled Kenyan professionals with businesses. Post gigs, collaborate, and get paid via M-Pesa. Built with Next.js, TypeScript, and Supabase.', icon: 'fa-briefcase' },
-      { name: 'DevToolkit Hub', desc: 'Comprehensive online toolkit for developers with 50+ curated tools: JSON formatter, regex tester, API clients, design utilities, and more. Essential for productivity.', icon: 'fa-code' },
-      { name: 'SSD Lifespan Analyzer', desc: 'Python-based tool that detects SSD model, reads SMART data, and calculates remaining lifespan. Available as a standalone EXE or script for Windows, Linux, and Mac.', icon: 'fa-hard-drive' },
-      { name: 'Embogo Veterinary Services', desc: 'Professional veterinary services and farm solutions for Kenyan farmers. Animal health products, expert diagnosis, crop solutions, and farm equipment. Led by Dr. Mondi since 2022.', icon: 'fa-paw' },
-      { name: 'Cotland Properties Ltd', desc: 'Trusted property management company in Kenya. Offers rent collection, maintenance, tenant evaluation, and service charge administration. Managing 200+ properties with 10+ years experience.', icon: 'fa-building' }
+      { 
+        name: 'Foxwide Company Limited', 
+        desc: 'IT solutions provider template. Features service listings, project portfolios, and 24/7 support contact forms. Perfect for tech or service businesses.', 
+        image: 'foxwide-company-limited-screenshot.png'
+      },
+      { 
+        name: 'TaskVera', 
+        desc: 'Freelance marketplace template. Connects professionals with businesses. Features gig posting, user profiles, and M-Pesa payment integration UI.', 
+        image: 'Taskvera_homepage.png'
+      },
+      { 
+        name: 'DevToolkit Hub', 
+        desc: 'Developer utility template. A clean, fast-loading layout perfect for SaaS tools, online calculators, or resource directories with multiple pages.', 
+        image: 'devtoolkit.png'
+      },
+      { 
+        name: 'SSD Lifespan Analyzer', 
+        desc: 'Software/Tool landing page template. Ideal for downloadable apps, scripts, or single-purpose web tools with clear feature breakdowns.', 
+        image: 'ssd-lifespan-analyzer.png'
+      },
+      { 
+        name: 'Embogo Veterinary Services', 
+        desc: 'Agricultural/Veterinary business template. Showcases animal health products, expert services, and farm equipment with an earthy, trustworthy design.', 
+        image: 'embogo.png'
+      },
+      { 
+        name: 'Cotland Properties Ltd', 
+        desc: 'Real estate and property management template. Features property listings, service charge administration info, and tenant evaluation portals.', 
+        image: 'cotland_properties.png'
+      },
+      { 
+        name: 'Leantex', 
+        desc: 'Corporate/Industrial business template. Features a sleek, modern layout, clear service offerings, and optimized user engagement tools.', 
+        image: 'leantex-home-pic.png'
+      },
+      { 
+        name: 'Misspat Tiles and Interior', 
+        desc: 'Interior design and retail showcase template. Features rich project galleries, service listings, and seamless client contact options.', 
+        image: 'misspat-tiles-and-interiors.png'
+      }
     ];
 
     function renderShowcase() {
       const grid = document.getElementById('showcaseGrid');
       if (!grid) return;
+      
       grid.innerHTML = websites.map(site => `
         <div class="showcase-item">
-          <div class="showcase-img"><i class="fas ${site.icon}"></i></div>
+          <div class="showcase-img" style="height: 260px; overflow: hidden;">
+            <img src="${site.image}" alt="${site.name} showcase screenshot" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+          </div>
           <div class="showcase-body">
-            <h3>${site.name}</h3>
-            <p>${site.desc}</p>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px;">${site.name} <span style="font-size: 0.85rem; font-weight: 400; color: #6b7280; font-family: 'Inter', sans-serif;">(Demo Design)</span></h3>
+            <p style="font-size: 1.05rem; line-height: 1.6; color: #4b5563;">${site.desc}</p>
           </div>
         </div>
       `).join('');
     }
+    
     renderShowcase();
   </script>
 </body>
