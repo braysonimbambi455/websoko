@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSoko — FAQ</title>
+  <meta name="description" content="Frequently asked questions about WebSoko premium website templates, pricing, customization, ownership and support." />
+  <style>
+    :root {
+      --brand: #0f172a;
+      --accent: #2563eb;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--brand);
+      line-height: 1.6;
+      padding: 48px 20px;
+    }
+
+    .faq-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .faq-header h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .faq-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .faq-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 32px 0 12px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    /* Downward chevron arrow */
+    .faq-item summary::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      margin-right: 4px;
+      margin-top: -4px;
+    }
+
+    /* Rotate arrow to point up when open */
+    .faq-item[open] summary::after {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+    }
+
+    .faq-item .faq-answer {
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .faq-item .faq-answer ul,
+    .faq-item .faq-answer ol {
+      margin: 10px 0 0 20px;
+    }
+
+    .faq-item .faq-answer li {
+      margin-bottom: 6px;
+    }
+
+    .faq-cta {
+      margin-top: 48px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .faq-cta h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .faq-cta p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .faq-cta a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 999px;
+      transition: opacity 0.2s ease;
+    }
+
+    .faq-cta a:hover { opacity: 0.9; }
+
+    @media (max-width: 520px) {
+      body { padding: 32px 14px; }
+      .faq-header h1 { font-size: 1.6rem; }
+      .faq-item summary { padding: 16px 18px; font-size: 0.95rem; }
+      .faq-item .faq-answer { padding: 0 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="faq-wrap">
+
+    <header class="faq-header">
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about WebSoko premium websites.</p>
+    </header>
+
+    <!-- About the Templates -->
+    <p class="faq-category">About the Templates</p>
+
+    <details class="faq-item">
+      <summary>What kind of websites does WebSoko offer?</summary>
+      <div class="faq-answer">
+        WebSoko provides premium, handcrafted website templates built by our team in Kenya. All templates are fully responsive, optimized for speed, and designed to convert visitors into customers. They are also e-commerce ready and support 1-click deployment.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How many websites has WebSoko sold?</summary>
+      <div class="faq-answer">
+        WebSoko has sold over <strong>30+ websites</strong> and maintains a <strong>4.9★ client rating</strong>.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Are the templates e-commerce ready?</summary>
+      <div class="faq-answer">
+        Yes. All templates are e-commerce ready, so you can start selling products online right away.
+      </div>
+    </details>
+
+    <!-- Pricing & Process -->
+    <p class="faq-category">Pricing &amp; Process</p>
+
+    <details class="faq-item">
+      <summary>How much does a website cost?</summary>
+      <div class="faq-answer">
+        Featured templates start from <strong>KSh 10,000</strong> as a one-time payment (example: the Foxwide template).
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How does the process work?</summary>
+      <div class="faq-answer">
+        It's a simple three-step process:
+        <ol>
+          <li><strong>Choose a Design</strong> — Browse our premium templates and pick the one that fits your brand and industry.</li>
+          <li><strong>We Customize</strong> — Send your logo, brand colors, and text; our team adapts and polishes the site to match your business in 3–5 days.</li>
+          <li><strong>You Launch</strong> — We deploy the site, connect your custom domain, and hand over 100% full ownership and source code to you.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How long does customization take?</summary>
+      <div class="faq-answer">
+        Customization typically takes <strong>3–5 days</strong> after you provide your logo, brand colors, and text.
+      </div>
+    </details>
+
+    <!-- Ownership & Support -->
+    <p class="faq-category">Ownership &amp; Support</p>
+
+    <details class="faq-item">
+      <summary>Do I own the website after purchase?</summary>
+      <div class="faq-answer">
+        Yes. You receive <strong>100% full ownership and the source code</strong> once the site is handed over.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What kind of support is available?</summary>
+      <div class="faq-answer">
+        WebSoko offers <strong>24/7 support</strong> to clients.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Will my website work on mobile devices?</summary>
+      <div class="faq-answer">
+        Yes. All templates are <strong>fully responsive</strong> and work seamlessly across devices.
+      </div>
+    </details>
+
+    <!-- Selling Your Website -->
+    <p class="faq-category">Selling Your Website</p>
+
+    <details class="faq-item">
+      <summary>I already have a website — can WebSoko help me sell it?</summary>
+      <div class="faq-answer">
+        Yes. WebSoko buys high-quality websites or sells them on your behalf. You can get a <strong>free valuation within 24 hours</strong>.
+      </div>
+    </details>
+
+    <!-- CTA -->
+    <section class="faq-cta">
+      <h2>Still have questions?</h2>
+      <p>Get in touch with our team — we're happy to help.</p>
+      <a href="https://websoko.vercel.app/" target="_blank" rel="noopener">Visit WebSoko</a>
+    </section>
+
+  </div>
+
+</body>
+</html>
