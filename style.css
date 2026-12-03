@@ -406,7 +406,81 @@ body {
 }
 
 /* =========================================
-   7. SECTION TITLES
+   7. HOW IT WORKS SECTION (NEW)
+   ========================================= */
+.process-section {
+  padding: 80px 0;
+  background: var(--color-bg-white);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.process-step {
+  text-align: center;
+  padding: 40px 28px;
+  border-radius: 24px;
+  background: var(--color-bg-form);
+  border: 1px solid var(--color-border-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.process-step:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary-light);
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 auto 24px;
+  font-family: 'Playfair Display', serif;
+  box-shadow: 0 8px 16px rgba(30, 58, 95, 0.15);
+}
+
+.process-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: var(--color-text-dark);
+}
+
+.process-step p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Connector line between steps on desktop */
+@media (min-width: 1025px) {
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 72px;
+    right: -20px;
+    width: 40px;
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--color-border-light) 0, var(--color-border-light) 6px, transparent 6px, transparent 12px);
+    z-index: 1;
+  }
+}
+
+/* =========================================
+   8. SECTION TITLES
    ========================================= */
 .section-label {
   color: var(--color-primary);
@@ -433,7 +507,7 @@ body {
 }
 
 /* =========================================
-   8. WEBSITE GRID (CARDS)
+   9. WEBSITE GRID (CARDS)
    ========================================= */
 .website-grid {
   display: grid;
@@ -507,7 +581,7 @@ body {
 }
 
 /* =========================================
-   9. SHOWCASE GRID
+   10. SHOWCASE GRID
    ========================================= */
 .showcase-grid {
   display: grid;
@@ -553,7 +627,7 @@ body {
 }
 
 /* =========================================
-   10. PRICING CARDS
+   11. PRICING CARDS
    ========================================= */
 .pricing-cards {
   display: grid;
@@ -622,7 +696,7 @@ body {
 }
 
 /* =========================================
-   11. ABOUT US GRID
+   12. ABOUT US GRID
    ========================================= */
 .about-grid {
   display: grid;
@@ -661,7 +735,7 @@ body {
 }
 
 /* =========================================
-   12. CONTACT & SELL FORMS
+   13. CONTACT & SELL FORMS
    ========================================= */
 .contact-grid {
   display: grid;
@@ -755,7 +829,7 @@ body {
 }
 
 /* =========================================
-   13. CTA BLOCK
+   14. CTA BLOCK
    ========================================= */
 .cta-block {
   background: linear-gradient(145deg, var(--color-bg-primary), var(--color-bg-primary-alt));
@@ -788,7 +862,7 @@ body {
 .cta-block .btn-primary:hover { background: var(--color-primary-hover); }
 
 /* =========================================
-   14. WHATSAPP FLOATING BUTTON
+   15. WHATSAPP FLOATING BUTTON
    ========================================= */
 .whatsapp-float {
   position: fixed;
@@ -814,7 +888,7 @@ body {
 .whatsapp-float:hover { transform: scale(1.06); }
 
 /* =========================================
-   15. FOOTER
+   16. FOOTER
    ========================================= */
 .footer {
   background: var(--color-bg-footer);
@@ -910,7 +984,7 @@ body {
 .footer-social a:hover { color: var(--color-bg-white); }
 
 /* =========================================
-   16. RESPONSIVE DESIGN
+   17. RESPONSIVE DESIGN
    ========================================= */
 @media (max-width: 900px) {
   .hero {
@@ -931,6 +1005,16 @@ body {
     gap: 12px;
     text-align: center;
   }
+  
+  /* How It Works Mobile Responsive */
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .process-step:not(:last-child)::after {
+    display: none; /* Hide connector line on mobile/tablet */
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
     gap: 40px;
