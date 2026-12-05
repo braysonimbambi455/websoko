@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
   <title>Customizable Website Templates · WebSoko</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <meta name="description" content="Browse WebSoko's portfolio of premium, ready-to-launch website templates. Fully customizable and rebranded to fit your business in days, not weeks." />
+
+  <!-- Preconnects for faster loading -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  
+
+  <!-- Page-specific: 3 cards per row on desktop -->
   <style>
-    /* Force exactly 3 cards per row on desktop for better visibility */
     .website-grid {
-      grid-template-columns: repeat(3, 1fr) !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    
-    /* Responsive adjustments: 2 columns on tablets, 1 on mobile */
     @media (max-width: 1024px) {
       .website-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
     @media (max-width: 640px) {
       .website-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -32,25 +36,39 @@
 <body>
 
   <div class="container">
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="index.html">
-        <img src="websoko-logo.jpg" alt="WebSoko Logo" />
+        <img src="websoko-logo.jpg" alt="WebSoko Logo" width="78" height="78" />
         <span class="logo-text">WebSoko</span>
       </a>
-      <div class="nav-links">
+
+      <!-- Mobile hamburger -->
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="websites.html">Websites</a>
         <a href="showcase.html">Showcase</a>
         <a href="about.html">About</a>
         <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
         <a href="contact.html">Contact</a>
-        <a href="sell.html" class="nav-cta"><i class="fas fa-store"></i> Sell yours</a>
+        <a href="sell.html" class="nav-cta"><i class="fas fa-store" aria-hidden="true"></i> Sell yours</a>
       </div>
     </nav>
   </div>
 
   <div class="container">
-    <span class="section-label"><i class="fas fa-grid-2"></i> Our portfolio</span>
+    <span class="section-label"><i class="fas fa-grid-2" aria-hidden="true"></i> Our portfolio</span>
     <h2 class="section-title">Customizable Website Templates</h2>
     <p class="section-sub">Choose a premium, ready-to-launch design from our portfolio. We will fully rebrand, customize, and adapt the code to fit your unique business needs in days, not weeks.</p>
 
@@ -63,12 +81,16 @@
         <h2>Have a website to sell?</h2>
         <p>We buy high‑quality websites or sell them for you. Get a free valuation in 24 hours.</p>
       </div>
-      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right"></i> List your website</a>
+      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i> List your website</a>
     </div>
   </div>
 
-  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
   </a>
 
   <footer class="footer">
@@ -85,6 +107,7 @@
           <a href="showcase.html">Showcase</a>
           <a href="about.html">About</a>
           <a href="pricing.html">Pricing</a>
+          <a href="faq.html">FAQ</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer-col">
@@ -97,87 +120,123 @@
         </div>
         <div class="footer-col">
           <h4>Contact Info</h4>
-          <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+254793814747">0793 814 747</a></div>
-          <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
-          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
-          <div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat: 8AM - 6PM</span></div>
+          <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+254793814747">0793 814 747</a></div>
+          <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Nairobi, Kenya</span></div>
+          <div class="contact-item"><i class="fas fa-clock" aria-hidden="true"></i><span>Mon - Sat: 8AM - 6PM</span></div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 WebSoko. All rights reserved.</span>
         <div class="footer-social">
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-linkedin"></i></a>
-          <a href="#"><i class="fab fa-github"></i></a>
-          <a href="https://wa.me/254793814747"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://wa.me/254793814747" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
+    /* =========================================
+       MOBILE NAVIGATION TOGGLE
+       ========================================= */
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const icon = toggle.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars', !isOpen);
+          icon.classList.toggle('fa-xmark', isOpen);
+        }
+      });
+
+      links.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (links.classList.contains('open')) {
+            links.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            const icon = toggle.querySelector('i');
+            if (icon) {
+              icon.classList.add('fa-bars');
+              icon.classList.remove('fa-xmark');
+            }
+          }
+        });
+      });
+    })();
+
+    /* =========================================
+       WEBSITE TEMPLATES DATA + RENDER
+       ========================================= */
     const websites = [
-      { 
-        name: 'Foxwide Company Limited', 
-        desc: 'IT solutions provider template. Features service listings, project portfolios, and 24/7 support contact forms. Perfect for tech or service businesses.', 
-        icon: 'fa-microchip', 
-        price: 'KSh 15,000', 
+      {
+        name: 'Foxwide Company Limited',
+        desc: 'IT solutions provider template. Features service listings, project portfolios, and 24/7 support contact forms. Perfect for tech or service businesses.',
+        icon: 'fa-microchip',
+        price: 'KSh 15,000',
         url: 'https://foxwide-computer-solutions.vercel.app',
         image: 'foxwide-company-limited-screenshot.png'
       },
-      { 
-        name: 'TaskVera', 
-        desc: 'Freelance marketplace template. Connects professionals with businesses. Features gig posting, user profiles, and M-Pesa payment integration UI.', 
-        icon: 'fa-briefcase', 
-        price: 'KSh 12,000', 
+      {
+        name: 'TaskVera',
+        desc: 'Freelance marketplace template. Connects professionals with businesses. Features gig posting, user profiles, and M-Pesa payment integration UI.',
+        icon: 'fa-briefcase',
+        price: 'KSh 12,000',
         url: 'https://www.taskvera.co.ke',
         image: 'Taskvera_homepage.png'
       },
-      { 
-        name: 'DevToolkit Hub', 
-        desc: 'Developer utility template. A clean, fast-loading layout perfect for SaaS tools, online calculators, or resource directories with multiple pages.', 
-        icon: 'fa-code', 
-        price: 'KSh 18,000', 
+      {
+        name: 'DevToolkit Hub',
+        desc: 'Developer utility template. A clean, fast-loading layout perfect for SaaS tools, online calculators, or resource directories with multiple pages.',
+        icon: 'fa-code',
+        price: 'KSh 18,000',
         url: 'https://developer-toolkit-hub.vercel.app',
         image: 'devtoolkit.png'
       },
-      { 
-        name: 'SSD Lifespan Analyzer', 
-        desc: 'Software/Tool landing page template. Ideal for downloadable apps, scripts, or single-purpose web tools with clear feature breakdowns.', 
-        icon: 'fa-hard-drive', 
-        price: 'KSh 8,000', 
+      {
+        name: 'SSD Lifespan Analyzer',
+        desc: 'Software/Tool landing page template. Ideal for downloadable apps, scripts, or single-purpose web tools with clear feature breakdowns.',
+        icon: 'fa-hard-drive',
+        price: 'KSh 8,000',
         url: 'https://ssd-lifespan-analyzer.vercel.app',
         image: 'ssd-lifespan-analyzer.png'
       },
-      { 
-        name: 'Embogo Veterinary Services', 
-        desc: 'Agricultural/Veterinary business template. Showcases animal health products, expert services, and farm equipment with an earthy, trustworthy design.', 
-        icon: 'fa-paw', 
-        price: 'KSh 10,000', 
+      {
+        name: 'Embogo Veterinary Services',
+        desc: 'Agricultural/Veterinary business template. Showcases animal health products, expert services, and farm equipment with an earthy, trustworthy design.',
+        icon: 'fa-paw',
+        price: 'KSh 10,000',
         url: 'https://embogoveterinary.vercel.app',
         image: 'embogo.png'
       },
-      { 
-        name: 'Cotland Properties Ltd', 
-        desc: 'Real estate and property management template. Features property listings, service charge administration info, and tenant evaluation portals.', 
-        icon: 'fa-building', 
-        price: 'KSh 20,000', 
+      {
+        name: 'Cotland Properties Ltd',
+        desc: 'Real estate and property management template. Features property listings, service charge administration info, and tenant evaluation portals.',
+        icon: 'fa-building',
+        price: 'KSh 20,000',
         url: 'https://www.cotlandproperties.co.ke',
         image: 'cotland_properties.png'
       },
-      { 
-        name: 'Leantex', 
-        desc: 'Corporate/Industrial business template. Features a sleek, modern layout, clear service offerings, and optimized user engagement tools.', 
-        icon: 'fa-industry', 
-        price: 'KSh 15,000', 
+      {
+        name: 'Leantex',
+        desc: 'Corporate/Industrial business template. Features a sleek, modern layout, clear service offerings, and optimized user engagement tools.',
+        icon: 'fa-industry',
+        price: 'KSh 15,000',
         url: '#',
         image: 'leantex-home-pic.png'
       },
-      { 
-        name: 'Misspat Tiles and Interior', 
-        desc: 'Interior design and retail showcase template. Features rich project galleries, service listings, and seamless client contact options.', 
-        icon: 'fa-layer-group', 
-        price: 'KSh 18,000', 
+      {
+        name: 'Misspat Tiles and Interior',
+        desc: 'Interior design and retail showcase template. Features rich project galleries, service listings, and seamless client contact options.',
+        icon: 'fa-layer-group',
+        price: 'KSh 18,000',
         url: '#',
         image: 'misspat-tiles-and-interiors.png'
       }
@@ -186,29 +245,33 @@
     function renderWebsites() {
       const grid = document.getElementById('websiteGrid');
       if (!grid) return;
-      
+
       grid.innerHTML = websites.map(site => `
         <div class="website-card">
-          <div style="position: relative; width: 100%; height: 240px; overflow: hidden; border-radius: 20px; margin-bottom: 24px; background: #f0f4fb;">
-            <img src="${site.image}" alt="${site.name} template screenshot" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
-            <span style="position: absolute; top: 12px; right: 12px; background: rgba(30, 58, 95, 0.9); color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; backdrop-filter: blur(4px);">
-              <i class="fas fa-paint-brush"></i> Customizable
+          <div class="template-thumb">
+            <img src="${site.image}" alt="${site.name} template screenshot" loading="lazy" decoding="async" />
+            <span class="template-badge">
+              <i class="fas fa-paint-brush" aria-hidden="true"></i> Customizable
             </span>
           </div>
-          <div class="card-icon"><i class="fas ${site.icon}"></i></div>
-          <h3>${site.name} <span style="font-size: 0.85rem; font-weight: 400; color: #6b7280; font-family: 'Inter', sans-serif;">(Demo Design)</span></h3>
-          <p style="font-size: 1.05rem; line-height: 1.6; color: #4b5563; margin-bottom: 24px;">${site.desc}</p>
+          <div class="card-icon"><i class="fas ${site.icon}" aria-hidden="true"></i></div>
+          <h3>${site.name} <span class="demo-label">(Demo Design)</span></h3>
+          <p class="template-desc">${site.desc}</p>
           <div class="card-footer">
             <span class="price">From ${site.price}</span>
-            <div style="display: flex; gap: 8px;">
-              <a href="${site.url}" target="_blank" class="btn-buy" style="background: #4b5563;"><i class="fas fa-eye"></i> Preview</a>
-              <a href="contact.html" class="btn-buy"><i class="fas fa-bolt"></i> Customize & Buy</a>
+            <div class="card-actions">
+              <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="btn-buy btn-preview">
+                <i class="fas fa-eye" aria-hidden="true"></i> Preview
+              </a>
+              <a href="contact.html" class="btn-buy">
+                <i class="fas fa-bolt" aria-hidden="true"></i> Customize &amp; Buy
+              </a>
             </div>
           </div>
         </div>
       `).join('');
     }
-    
+
     renderWebsites();
   </script>
 </body>

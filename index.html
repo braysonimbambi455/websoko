@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
   <title>Customizable Website Templates · WebSoko</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Preconnects for faster loading -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <!-- Add a favicon here if you have one: <link rel="icon" href="favicon.ico" /> -->
@@ -14,12 +19,25 @@
 <body>
 
   <div class="container">
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="index.html">
-        <img src="websoko-logo.jpg" alt="WebSoko Logo" />
+        <img src="websoko-logo.jpg" alt="WebSoko Logo" width="78" height="78" />
         <span class="logo-text">WebSoko</span>
       </a>
-      <div class="nav-links">
+
+      <!-- Mobile hamburger -->
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="websites.html">Websites</a>
         <a href="showcase.html">Showcase</a>
@@ -27,26 +45,27 @@
         <a href="pricing.html">Pricing</a>
         <a href="faq.html">FAQ</a>
         <a href="contact.html">Contact</a>
-        <a href="sell.html" class="nav-cta"><i class="fas fa-store"></i> Sell yours</a>
+        <a href="sell.html" class="nav-cta"><i class="fas fa-store" aria-hidden="true"></i> Sell yours</a>
       </div>
     </nav>
   </div>
 
   <div class="container">
     <div class="slider-section">
-      <div class="slider-container">
+      <div class="slider-container" id="sliderContainer" aria-roledescription="carousel" aria-label="Website project showcase">
         <div class="slider-track" id="sliderTrack">
-          <div class="slider-slide"><img src="slider1.jpg" alt="Website Project 1" /></div>
-          <div class="slider-slide"><img src="slider2.jpg" alt="Website Project 2" /></div>
-          <div class="slider-slide"><img src="slider1.jpg" alt="Website Project 1" /></div>
-          <div class="slider-slide"><img src="slider2.jpg" alt="Website Project 2" /></div>
+          <div class="slider-slide"><img src="slider1.jpg" alt="Website Project 1" loading="eager" decoding="async" /></div>
+          <div class="slider-slide"><img src="slider2.jpg" alt="Website Project 2" loading="lazy" decoding="async" /></div>
+          <div class="slider-slide"><img src="slider1.jpg" alt="Website Project 1 (alternate)" loading="lazy" decoding="async" /></div>
+          <div class="slider-slide"><img src="slider2.jpg" alt="Website Project 2 (alternate)" loading="lazy" decoding="async" /></div>
         </div>
-        <button class="slider-btn prev" onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-btn next" onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
-        <div class="slider-dots" id="sliderDots">
-          <span class="active" onclick="goToSlide(0)"></span>
-          <span onclick="goToSlide(1)"></span>
-        </div>
+        <button class="slider-btn prev" type="button" onclick="moveSlider(-1)" aria-label="Previous slide">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="slider-btn next" type="button" onclick="moveSlider(1)" aria-label="Next slide">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slide navigation"></div>
       </div>
     </div>
   </div>
@@ -57,8 +76,10 @@
         <h1>Premium <span>Websites</span> <br />Ready for You</h1>
         <p>Handcrafted by our team at WebSoko in Kenya. Fully responsive, optimized for speed, and built to convert. Choose a template and we'll customize it for your business.</p>
         <div class="hero-buttons">
-          <a href="websites.html" class="btn-primary"><i class="fas fa-rocket"></i> Browse templates</a>
-          <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template." class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          <a href="websites.html" class="btn-primary"><i class="fas fa-rocket" aria-hidden="true"></i> Browse templates</a>
+          <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template." class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+          </a>
         </div>
         <div class="hero-stats">
           <div><span class="number">30+</span><span class="label">websites sold</span></div>
@@ -67,11 +88,11 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="feature-badge"><i class="fas fa-mobile-screen"></i> Fully responsive</div>
-        <div class="feature-badge"><i class="fas fa-cart-shopping"></i> E‑commerce ready</div>
-        <div class="feature-badge"><i class="fas fa-cloud-arrow-up"></i> 1‑click deploy</div>
+        <div class="feature-badge"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Fully responsive</div>
+        <div class="feature-badge"><i class="fas fa-cart-shopping" aria-hidden="true"></i> E‑commerce ready</div>
+        <div class="feature-badge"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> 1‑click deploy</div>
         <div class="highlight-card">
-          <span><i class="fas fa-gem" style="margin-right: 10px;"></i> Featured template</span>
+          <span><i class="fas fa-gem" style="margin-right: 10px;" aria-hidden="true"></i> Featured template</span>
           <span class="price-tag">From KSh 10,000 <small>one‑time</small></span>
           <span style="background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 60px; font-size: 0.9rem;">Foxwide</span>
         </div>
@@ -83,27 +104,24 @@
   <section class="process-section">
     <div class="container">
       <div style="text-align: center; max-width: 600px; margin: 0 auto;">
-        <span class="section-label"><i class="fas fa-route"></i> Simple Process</span>
+        <span class="section-label"><i class="fas fa-route" aria-hidden="true"></i> Simple Process</span>
         <h2 class="section-title">How It Works</h2>
         <p class="section-sub" style="margin: 0 auto;">Getting your premium website is easy. We handle the technical heavy lifting so you can focus on your business.</p>
       </div>
 
       <div class="process-grid">
-        <!-- Step 1 -->
         <div class="process-step">
           <div class="step-number">1</div>
           <h3>Choose a Design</h3>
           <p>Browse our premium, ready-to-launch templates and pick the one that best fits your brand's vision and industry.</p>
         </div>
 
-        <!-- Step 2 -->
         <div class="process-step">
           <div class="step-number">2</div>
           <h3>We Customize</h3>
           <p>Send us your logo, brand colors, and text. Our team will adapt and polish the site to perfectly match your business in 3–5 days.</p>
         </div>
 
-        <!-- Step 3 -->
         <div class="process-step">
           <div class="step-number">3</div>
           <h3>You Launch</h3>
@@ -119,12 +137,16 @@
         <h2>Have a website to sell?</h2>
         <p>We buy high‑quality websites or sell them for you. Get a free valuation in 24 hours.</p>
       </div>
-      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right"></i> List your website</a>
+      <a href="sell.html" class="btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i> List your website</a>
     </div>
   </div>
 
-  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+  <a href="https://wa.me/254793814747?text=Hello%20WebSoko%2C%20I'm%20interested%20in%20customizing%20a%20website%20template."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
   </a>
 
   <footer class="footer">
@@ -154,68 +176,172 @@
         </div>
         <div class="footer-col">
           <h4>Contact Info</h4>
-          <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+254793814747">0793 814 747</a></div>
-          <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
-          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
-          <div class="contact-item"><i class="fas fa-clock"></i><span>Mon - Sat: 8AM - 6PM</span></div>
+          <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+254793814747">0793 814 747</a></div>
+          <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@websoko.co.ke">hello@websoko.co.ke</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Nairobi, Kenya</span></div>
+          <div class="contact-item"><i class="fas fa-clock" aria-hidden="true"></i><span>Mon - Sat: 8AM - 6PM</span></div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 WebSoko. All rights reserved.</span>
         <div class="footer-social">
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-linkedin"></i></a>
-          <a href="#"><i class="fab fa-github"></i></a>
-          <a href="https://wa.me/254793814747"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://wa.me/254793814747" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
-    let currentSlide = 0;
-    const totalSlides = 2;
-    let autoSlideInterval;
-
-    function updateSlider() {
+    /* =========================================
+       SLIDER (auto-slide + dots + swipe + keyboard)
+       ========================================= */
+    (function () {
       const track = document.getElementById('sliderTrack');
-      if (!track) return;
-      const slideIndex = currentSlide % totalSlides;
-      track.style.transform = `translateX(-${slideIndex * 100}%)`;
-      const dots = document.querySelectorAll('.slider-dots span');
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === slideIndex);
+      const dotsWrap = document.getElementById('sliderDots');
+      const sliderContainer = document.getElementById('sliderContainer');
+      if (!track || !dotsWrap || !sliderContainer) return;
+
+      const slides = track.querySelectorAll('.slider-slide');
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+      let autoSlideInterval;
+
+      /* Build dots dynamically based on slide count */
+      dotsWrap.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsWrap.appendChild(dot);
       });
-    }
 
-    function moveSlider(direction) {
-      currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-      updateSlider();
-      resetAutoSlide();
-    }
+      const dots = dotsWrap.querySelectorAll('.slider-dot');
 
-    function goToSlide(index) {
-      currentSlide = index;
-      updateSlider();
-      resetAutoSlide();
-    }
+      function updateSlider() {
+        track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+        dots.forEach((dot, i) => {
+          const active = i === currentSlide;
+          dot.classList.toggle('active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
 
-    function resetAutoSlide() {
-      clearInterval(autoSlideInterval);
-      autoSlideInterval = setInterval(() => {
-        currentSlide = (currentSlide + 1) % totalSlides;
+      function moveSlider(direction) {
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
         updateSlider();
-      }, 5000);
-    }
+        resetAutoSlide();
+      }
 
-    updateSlider();
-    resetAutoSlide();
+      function goToSlide(index) {
+        currentSlide = index;
+        updateSlider();
+        resetAutoSlide();
+      }
 
-    const sliderContainer = document.querySelector('.slider-container');
-    if (sliderContainer) {
+      function resetAutoSlide() {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(() => {
+          currentSlide = (currentSlide + 1) % totalSlides;
+          updateSlider();
+        }, 5000);
+      }
+
+      /* Pause on hover (desktop) */
       sliderContainer.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
-      sliderContainer.addEventListener('mouseleave', () => resetAutoSlide());
-    }
+      sliderContainer.addEventListener('mouseleave', resetAutoSlide);
+
+      /* Pause when tab is hidden (saves battery on mobile) */
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearInterval(autoSlideInterval);
+        else resetAutoSlide();
+      });
+
+      /* ---- Touch / swipe support ---- */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchEndX = 0;
+      let touchEndY = 0;
+      const SWIPE_THRESHOLD = 50; // px
+
+      track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+        clearInterval(autoSlideInterval);
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        handleSwipe();
+        resetAutoSlide();
+      }, { passive: true });
+
+      function handleSwipe() {
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        // Ignore mostly-vertical gestures (user is scrolling)
+        if (Math.abs(dx) < Math.abs(dy)) return;
+        if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+        if (dx < 0) moveSlider(1);   // swipe left → next
+        else moveSlider(-1);          // swipe right → prev
+      }
+
+      /* ---- Keyboard support ---- */
+      sliderContainer.setAttribute('tabindex', '0');
+      sliderContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { moveSlider(-1); }
+        else if (e.key === 'ArrowRight') { moveSlider(1); }
+      });
+
+      /* Kick off */
+      updateSlider();
+      resetAutoSlide();
+
+      /* Expose to inline onclick (kept for backward compatibility) */
+      window.moveSlider = moveSlider;
+      window.goToSlide = goToSlide;
+    })();
+
+    /* =========================================
+       MOBILE NAVIGATION TOGGLE
+       ========================================= */
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const icon = toggle.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars', !isOpen);
+          icon.classList.toggle('fa-xmark', isOpen);
+        }
+      });
+
+      /* Close menu after clicking any link (nice UX on mobile) */
+      links.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (links.classList.contains('open')) {
+            links.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            const icon = toggle.querySelector('i');
+            if (icon) {
+              icon.classList.add('fa-bars');
+              icon.classList.remove('fa-xmark');
+            }
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
